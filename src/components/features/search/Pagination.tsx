@@ -3,7 +3,7 @@ import { clamp } from '@/utils/date';
 import makeSearchUrl from '@/utils/makeSearchUrl';
 import tw from '@/utils/tw';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState } from 'react';
 import SkipPage from '@/assets/icons/skipPage.svg';
 import MovePage from '@/assets/icons/movePage.svg';
 import { useSearchPending } from '@/context/SearchPendingContext';
@@ -24,7 +24,6 @@ function Pagination({ showCount = 5, end = 10, currentPage }: Props) {
   const maxStart = Math.max(1, end - showCount + 1);
   const half = Math.floor(showCount / 2);
   const start = clamp(activePageNumber - half, 1, maxStart);
-  // const [isPending, startTransition] = useTransition();
   const { startPending, isPending } = useSearchPending();
 
   useEffect(() => {
@@ -42,7 +41,6 @@ function Pagination({ showCount = 5, end = 10, currentPage }: Props) {
         pageNumber: String(index - 1),
       });
       router.push(url);
-      // router.refresh();
     });
   };
 

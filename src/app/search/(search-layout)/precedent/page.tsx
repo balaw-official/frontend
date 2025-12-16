@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 import PrecedentSearchResults from '@/components/features/search/PrecedentSearchResults';
-import SetTotalElementsAndPages from '@/components/features/search/SetTotalElementsAndPages';
 import { getPrecedentSearchResults } from '@/api/search/getPrecedentSearchResults';
+import SetTotalElementsAndPages from '@/components/features/search/SetTotalElementsAndPages';
 
 export const metadata: Metadata = {
   title: '바로 | 판례 검색',

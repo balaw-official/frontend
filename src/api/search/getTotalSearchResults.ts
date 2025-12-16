@@ -1,8 +1,6 @@
-// import { TotalRequest, TotalResponse } from '@/types/total';
-import { TotalResponse } from '@/types/total';
+import { TotalRequest, TotalResponse } from '@/types/total';
 
-// export const getTotalSearchResults = async (body: TotalRequest) => {
-export const getTotalSearchResults = async (body: unknown) => {
+export const getTotalSearchResults = async (body: TotalRequest) => {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/totalSearch/search`, {
       method: 'POST',

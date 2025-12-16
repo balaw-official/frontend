@@ -7,6 +7,8 @@ interface Props {
   lawTotalPages?: number;
   precedentTotalElements?: number;
   precedentTotalPages?: number;
+  totalElements?: number;
+  totalPages?: number;
   category: string;
 }
 
@@ -15,6 +17,8 @@ function SetTotalElementsAndPages({
   lawTotalPages,
   precedentTotalElements,
   precedentTotalPages,
+  totalElements,
+  totalPages,
   category,
 }: Props) {
   const {
@@ -23,6 +27,7 @@ function SetTotalElementsAndPages({
     setTotalPrecedentElements,
     setTotalPrecedentPages,
     setTotalElements,
+    setTotalPages,
   } = useSearch();
   useEffect(() => {
     if (category === '법령') {
@@ -34,23 +39,18 @@ function SetTotalElementsAndPages({
       setTotalPrecedentPages(precedentTotalPages ?? 0);
     }
     if (category === '통합') {
-      setTotalLawElements(lawTotalElements ?? 0);
-      setTotalLawPages(lawTotalPages ?? 0);
-      setTotalPrecedentElements(precedentTotalElements ?? 0);
-      setTotalPrecedentPages(precedentTotalPages ?? 0);
-      setTotalElements((lawTotalElements ?? 0) + (precedentTotalElements ?? 0));
+      setTotalElements(totalElements ?? 0);
+      setTotalPages(totalPages ?? 0);
     }
-  }, [category, lawTotalElements, lawTotalPages, precedentTotalElements, precedentTotalPages]);
-
-  // useEffect(() => {
-  //   console.log('SetTotalElementsAndPages :', {
-  //     lawTotalElements,
-  //     lawTotalPages,
-  //     precedentTotalElements,
-  //     precedentTotalPages,
-  //     category,
-  //   });
-  // }, []);
+  }, [
+    category,
+    lawTotalElements,
+    lawTotalPages,
+    precedentTotalElements,
+    precedentTotalPages,
+    totalElements,
+    totalPages,
+  ]);
 
   return '';
 }

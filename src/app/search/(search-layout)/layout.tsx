@@ -3,10 +3,10 @@ import SearchArea from '@/components/features/search/SearchArea';
 
 import ToggleSwitchNavigation from '@/components/ui/ToggleSwitchNavigation';
 import { SearchProvider } from '@/context/SearchContext';
-import PaginationWrapper from '@/components/features/search/PaginationWrapper';
 import { SearchPendingProvider } from '@/context/SearchPendingContext';
 import SearchPendingOverlay from '@/components/features/search/SearchPendingOverlay';
 import { Metadata } from 'next';
+import PaginationWrapper from '@/components/features/search/PaginationWrapper';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
