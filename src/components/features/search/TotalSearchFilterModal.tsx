@@ -42,6 +42,8 @@ function TotalSearchFilterModal({
     end: null,
   });
 
+  const [isRadixOpen, setIsRadixOpen] = useState(false);
+
   const [ministryList, setMinistryList] = useState<{ label: string }[]>([]);
 
   useEffect(() => {
@@ -50,7 +52,12 @@ function TotalSearchFilterModal({
     setMinistry('');
   }, [authority]);
 
-  useClosePopup({ onClose, isOpen, ref: modalRef });
+  useClosePopup({
+    onClose,
+    isOpen: isOpen && !isRadixOpen,
+    ref: modalRef,
+    ignoreSelectors: ['[data-radix-popper-content-wrapper]'],
+  });
 
   useClosePopup({
     isOpen: !!openCalendar,
@@ -94,6 +101,7 @@ function TotalSearchFilterModal({
                 setLawField(value);
               }}
               onOpenChange={(open) => {
+                setIsRadixOpen(true);
                 if (open) setOpenCalendar(null);
               }}
             />
@@ -112,6 +120,7 @@ function TotalSearchFilterModal({
                   setAuthority(value);
                 }}
                 onOpenChange={(open) => {
+                  setIsRadixOpen(true);
                   if (open) setOpenCalendar(null);
                 }}
               />
