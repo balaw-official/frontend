@@ -7,6 +7,7 @@ import SearchFilter from './SearchFilter';
 import { useEffect, useState } from 'react';
 import makeSearchUrl from '@/utils/makeSearchUrl';
 import { useSearchPending } from '@/context/SearchPendingContext';
+import ResetFilterButton from './ResetFilterButton';
 
 function SearchArea() {
   const router = useRouter();
@@ -48,7 +49,10 @@ function SearchArea() {
         <SearchFilter category={category} setAppliedFilterText={setAppliedFilterText} />
         <SearchInput />
       </form>
-      <AppliedFilter appliedFilterText={appliedFilterText} />
+      <div className="flex items-center justify-center">
+        <AppliedFilter appliedFilterText={appliedFilterText} />
+        <ResetFilterButton />
+      </div>
     </>
   );
 }
