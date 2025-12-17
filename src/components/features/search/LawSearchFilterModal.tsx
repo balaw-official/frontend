@@ -37,7 +37,7 @@ function LawSearchFilterModal({
     start: null,
     end: null,
   });
-
+  const [isRadixOpen, setIsRadixOpen] = useState(false);
   const [ministryList, setMinistryList] = useState<{ label: string }[]>([]);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ function LawSearchFilterModal({
     setMinistry('');
   }, [authority]);
 
-  useClosePopup({ onClose, isOpen, ref: modalRef });
+  useClosePopup({ onClose, isOpen: isOpen && !isRadixOpen, ref: modalRef });
   useClosePopup({
     isOpen: !!openCalendar,
     onClose: () => setOpenCalendar(null),
@@ -78,6 +78,7 @@ function LawSearchFilterModal({
                 setLawField(value);
               }}
               onOpenChange={(open) => {
+                setIsRadixOpen(true);
                 if (open) setOpenCalendar(null);
               }}
             />
@@ -96,6 +97,7 @@ function LawSearchFilterModal({
                   setAuthority(value);
                 }}
                 onOpenChange={(open) => {
+                  setIsRadixOpen(true);
                   if (open) setOpenCalendar(null);
                 }}
               />
