@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Github from '@/assets/icons/github.svg';
 
 import tw from '@/utils/tw';
@@ -19,31 +18,11 @@ function Footer() {
       <p className="text-xs sm:text-[16px]">Copyright &copy; 2025 BaLaw. All Rights Reserved</p>
       <div className="flex gap-2 sm:gap-4">
         <a
-          href="https://github.com/prgrms-web-devcourse-final-project/WEB5_6_SamSamOO_FE"
+          href="https://github.com/orgs/balaw-official/repositories"
           target="_blank"
           rel="noreferrer"
           type="button"
-          title="슬라이도 피드백 남기기"
-          className="w-7 h-7 shrink-0"
-        >
-          <Image src="/images/slido.png" alt="슬라이도" width={28} height={28} />
-        </a>
-        <a
-          href="https://github.com/prgrms-web-devcourse-final-project/WEB5_6_SamSamOO_FE"
-          target="_blank"
-          rel="noreferrer"
-          type="button"
-          title="프론트엔드 깃허브 바로가기"
-          className="flex"
-        >
-          <Github className="dark:text-white w-7 h-7" alt="깃허브" />
-        </a>
-        <a
-          href="https://github.com/prgrms-web-devcourse-final-project/WEB6_8_SamSamOO_BE"
-          target="_blank"
-          rel="noreferrer"
-          type="button"
-          title="백엔드 깃허브 바로가기"
+          title="바로 깃허브 바로가기"
           className="flex"
         >
           <Github className="dark:text-white w-7 h-7" alt="깃허브" />
