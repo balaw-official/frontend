@@ -90,7 +90,7 @@ function ToggleSwitchNavigation({
           className="z-10"
         >
           <Link
-            href={href ?? '/'}
+            href={href ? `${href}?pageNumber=0` : '/'}
             className={pathname.includes(href ?? '/') ? activeTextStyle : inactiveTextStyle}
           >
             {label}
