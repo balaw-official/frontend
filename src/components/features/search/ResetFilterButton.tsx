@@ -5,14 +5,15 @@ function ResetFilterButton() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  let canReset = false;
-  const params = searchParams.toString();
-  params.split('&').forEach((target) => {
-    console.log(target);
-    if (!target.includes('pageNumber')) canReset = true;
-  });
+  const paramsSize = searchParams.size;
+  // 키워드 검색과 페이지네이션만 한 경우는 초기화 못하게
+  const noReset =
+    searchParams.has('search_query') && searchParams.has('pageNumber') && paramsSize === 2;
+  const keyword = searchParams.get('search_query');
 
-  const url = `${pathname}?pageNumber=0`;
+  const url = keyword
+    ? `${pathname}?search_query=${keyword}&pageNumber=0`
+    : `${pathname}?pageNumber=0`;
 
   return (
     <button
@@ -20,9 +21,8 @@ function ResetFilterButton() {
       aria-label="필터 초기화"
       className="flex items-center justify-center size-7 rounded-full hover:bg-stone-50 dark:hover:bg-stone-900 transition-colors"
       onClick={() => {
-        if (canReset) {
+        if (!noReset && paramsSize > 1) {
           router.push(url);
-          canReset = false;
         }
       }}
     >
